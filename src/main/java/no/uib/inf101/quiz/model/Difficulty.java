@@ -1,15 +1,17 @@
 package no.uib.inf101.quiz.model;
 
+/**
+ * Defines the difficulty levels for quiz questions.
+ *
+ * - EASY: simple questions with minimal penalty for incorrect answers
+ * - MEDIUM: moderate questions with balanced scoring
+ * - HARD: challenging questions with high reward but low penalty
+ */
 public enum Difficulty {
-    EASY,
-    MEDIUM,
-    HARD;
-
-    public int getPoints() {
-        return switch (this) {
-            case EASY -> 10;
-            case MEDIUM -> 20;
-            case HARD -> 30;
-        };
-    }
+  /** Simple questions with basic content. */
+  EASY,
+  /** Questions of moderate difficulty and complexity. */
+  MEDIUM,
+  /** Challenging questions with advanced content. */
+  HARD;
 }

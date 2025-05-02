@@ -1,8 +1,6 @@
 package no.uib.inf101.quiz.view;
 
 import java.awt.BorderLayout;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
 
 import javax.swing.JFrame;
 
@@ -10,38 +8,42 @@ import no.uib.inf101.quiz.controller.QuizController;
 import no.uib.inf101.quiz.controller.QuizInputController;
 import no.uib.inf101.quiz.model.Quiz;
 
+/**
+ * A full-screen window that hosts the quiz UI
+ *
+ * Initializes the quiz panel, controllers, and window properties
+ * before displaying the quiz to the user
+ */
+
 public class QuizGUI extends JFrame {
-    public QuizGUI(Quiz quiz) {
-        super("Quiz");
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setLayout(new BorderLayout());
 
-        // 1) Opprett panel og controller
-        QuizPanel quizPanel = new QuizPanel();
-        QuizController controller = new QuizController(quiz, quizPanel);
-        QuizInputController inputController = new QuizInputController(controller, quizPanel);
+  /**
+   * Constructs and displays the quiz GUI
+   *
+   * Sets up the layout, attaches the QuizPanel and its controllers,
+   * configures full-screen mode, and makes the window visible.
+   *
+   * @param quiz the Quiz model to be shown in this GUI
+   */
+  public QuizGUI(Quiz quiz) {
+    super("Quiz");
+    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    setLayout(new BorderLayout());
 
-        // 2) Koble input til både panel og frame
-        quizPanel.setFocusable(true);
-        quizPanel.addKeyListener(inputController);
-        addKeyListener(inputController);
+    QuizPanel quizPanel = new QuizPanel();
+    QuizController controller = new QuizController(quiz, quizPanel);
+    QuizInputController inputController = new QuizInputController(controller, quizPanel);
 
-        // 3) Legg til panelet
-        add(quizPanel, BorderLayout.CENTER);
-        setSize(800, 600);
-        setResizable(false);
-        setLocationRelativeTo(null);
+    quizPanel.setFocusable(true);
+    quizPanel.requestFocusInWindow();
+    quizPanel.addKeyListener(inputController);
+    add(quizPanel, BorderLayout.CENTER);
 
-        // 4) Be om fokus når vinduet åpnes
-        addWindowListener(new WindowAdapter() {
-            @Override
-            public void windowOpened(WindowEvent e) {
-                quizPanel.requestFocusInWindow();
-            }
-        });
+    setExtendedState(JFrame.MAXIMIZED_BOTH);
+    setUndecorated(true);
+    setLocationRelativeTo(null);
+    setVisible(true);
 
-        // 5) Vis ramme og oppdater view
-        setVisible(true);
-        controller.updateView();
-    }
+    controller.updateView();
+  }
 }
